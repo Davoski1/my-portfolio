@@ -155,4 +155,25 @@
             setActiveSection(window.location.hash.slice(1));
         }
     });
+
+    // Domain filter pills in #projects
+    const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
+    const projectCards = Array.from(document.querySelectorAll(".project-card"));
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.dataset.filter || "all";
+
+            filterButtons.forEach((other) => {
+                const isSelected = other === btn;
+                other.classList.toggle("is-active", isSelected);
+                other.setAttribute("aria-pressed", String(isSelected));
+            });
+
+            projectCards.forEach((card) => {
+                const matches = filter === "all" || card.dataset.category === filter;
+                card.hidden = !matches;
+            });
+        });
+    });
 })();
